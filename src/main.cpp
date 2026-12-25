@@ -10,7 +10,7 @@ int main()
     InitWindow(screenWidth, screenHeight, "Alan");
     SetTargetFPS(120);
  
-    player mainP({300, 500}, {0, 0}, {0, 0}, 1, 3);
+    player mainP({300, 500}, 1, 3);
     mainP.load();
 
     limb l({80, 80}, 10);
@@ -23,6 +23,7 @@ int main()
         {
             ToggleFullscreen();
         }
+
         float dt = GetFrameTime();
 
         if(IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)){
@@ -36,8 +37,7 @@ int main()
         }
         
         mainP.update(dt);
-        mainP.update_animation();
-        mainP.update_frame(dt);
+        mainP.update_animation(dt);
         mainP.draw();
 
         // l.setTarget({mainP.hitbox.x + mainP.hitbox.width/2 + 5, mainP.hitbox.y + mainP.hitbox.height/2 + 5});

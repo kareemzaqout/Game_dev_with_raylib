@@ -1,7 +1,7 @@
 #include "player.h"
 
-player::player(Vector2 pos, Vector2 vel, Vector2 acc, float mass_, float scale)
-        : entity(pos, vel, acc, mass_, scale) {
+player::player(Vector2 pos, float mass_, float scale)
+        : entity(pos, mass_, scale) {
 
             // =========================
             // RIGHT-FACING ANIMATIONS
@@ -182,7 +182,7 @@ void player::update_frame(float dt){
     currentFrame = player_animator->getCurrentFrame();
 }
         
-void player::update_animation(){
+void player::update_animation(float dt){
     switch (status_)
     {
     case idle_right:
@@ -220,4 +220,6 @@ void player::update_animation(){
     default:
         break;
     }
+
+    update_frame(dt);
 }

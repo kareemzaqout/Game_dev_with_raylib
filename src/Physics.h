@@ -9,27 +9,22 @@ class physics{
     Vector2 velocity = {0,0};
     Vector2 acceleration = {0,0};
     Vector2 sumForces = {0,0};
-
-    float mass;
-    float jumpVelocity;
-    float gravity;
+    
+    float gravity = 2000;
     float jumpacceleration;
-    float max_X_velocity;
-    float walking_acceleration;
-    float walking_deacceleration;
+    float mass;
 
     public:
-    physics(float mass_, 
-        float jumpVelocity_, 
-        float gravity_, 
-        float jumpacceleration_, 
-        float max_X_velocity_, 
-        float walking_acceleration_, 
-        float walking_deacceleration_);
-
+    physics(float mass, float jumpacceleration);
     void applyForce(float force, Vector2 direction);
     void applyForce(const Vector2& force);
     void resetAcceleration();
-    void moveHorizontal(float dt, Vector2 &acceleration, Vector2 &Maxvelocity);
-    void deaccelerate_X(float dt);
+    void moveHorizontal(float dt, Vector2 walking_acceleration, Vector2 Maxvelocity);
+    void deaccelerate_X(float dt, float walking_deacceleration); 
+    void update(float dt, Vector2 &position, float walking_deacceleration);
+    Vector2 getVelocity() { return velocity; }
+    void setVelocity(const Vector2& newVelocity) { velocity = newVelocity; }
+    void setGravity(float newGravity) { gravity = newGravity; }
+    void setYVelocity(float newYVelocity) { velocity.y = newYVelocity; }
+    void setXVelocity(float newXVelocity) { velocity.x = newXVelocity; }
 };
