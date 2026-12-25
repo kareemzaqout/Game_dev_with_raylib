@@ -1,31 +1,10 @@
 #include"entity.h"
 
-entity::entity(Vector2 pos, Vector2 vel, Vector2 acc, float mass_, float scale_){
+entity::entity(Vector2 pos, float mass_, float scale_) : physics_engine(mass_, gravity, max_X_velocity){
     position = pos;
     sprite = LoadTexture("src/assets/Alan-Alan2.0.png");
     mass = mass_;
-    velocity = vel;
-    acceleration = acc;
     scale = scale_;
-
-    load_hitbox();
-}
-
-void entity::load_hitbox() {
-    float spriteWidth = currentFrame.width * scale;
-    float spriteHeight = currentFrame.height * scale;
-
-    // 1. Apply width/height offsets (stretches right and down from the fixed top-left anchor)
-    float boxWidth = spriteWidth + (hitbox_widthoffset * scale);
-    float boxHeight = spriteHeight + (hitbox_heightoffset * scale);
-
-    // 2. Anchor at top-left (position + X/Y offsets), without re-centering on resize
-    hitbox = {
-        position.x + (hitbox_Xoffset * scale),
-        position.y + (hitbox_Yoffset * scale),
-        boxWidth,
-        boxHeight
-    };
 }
 
 void entity::load(){
@@ -44,49 +23,24 @@ void entity::draw(){
 }
 
 void entity::walk_right(){
-    velocity.x += walking_acceleration;
-    if(velocity.x >= max_X_velocity) {velocity.x = max_X_velocity;}
+    physics_engine.applyForce(mass*walking_acceleration, {1, 0});
     facingRight = true;
 }
 
 void entity::walk_left(){
-    velocity.x -= walking_acceleration;
-    if(velocity.x <= max_X_velocity*-1) {velocity.x = max_X_velocity*-1;}
+    physics_engine.applyForce(mass*walking_acceleration, {-1, 0});
     facingRight = false;
 }
 
-void entity::deaccelerate_X(){
-    if(velocity.x > 0){
-        velocity.x += walking_deacceleration;
-
-        if(velocity.x <= 0) velocity.x = 0;
-    }
-    else if(velocity.x < 0){
-        velocity.x += walking_deacceleration*-1;
-
-        if(velocity.x >= 0) velocity.x = 0;
-    }
+void entity::deaccelerate_X(float dt){
+    physics_engine.deaccelerate_X(mass*walking_deacceleration, dt);
 }
-
-void entity::applyForce(float force, Vector2 direction){
-    //this does not reset the acceleration to zero
-    acceleration.x += (force/mass)*direction.x;
-    acceleration.y += (force/mass)*direction.y;
-}
-
-void entity::applyForce(const Vector2& force) {
-    //this does not reset the acceleration to zero
-    acceleration.x += force.x / mass;
-    acceleration.y += force.y / mass;
-}
-
-void entity::resetAcceleration() {acceleration = {0, 0};}
 
 void entity::jump(){
     //this function only applies a jump force
     if(!isOnGround) return;
     isOnGround = false;
-    velocity.y -= jumpVelocity;
+    physics_engine.applyImpulse({0, -jumpVelocity});
 }
 
 void entity::drawHitbox(){
@@ -100,18 +54,33 @@ void entity::drawHitbox(){
 }
 
 void entity::Update_OnGround(){
-    if(velocity.y == 0){
+    if(physics_engine.isVelocityZero()){
         isOnGround = true;
     }
     else isOnGround = false;
 }
 
 void entity::update_hitbox(){
-    load_hitbox();
+    float spriteWidth = currentFrame.width * scale;
+    float spriteHeight = currentFrame.height * scale;
+
+    // 1. Apply width/height offsets (stretches right and down from the fixed top-left anchor)
+    float boxWidth = spriteWidth + (hitbox_widthoffset * scale);
+    float boxHeight = spriteHeight + (hitbox_heightoffset * scale);
+
+    // 2. Anchor at top-left (position + X/Y offsets), without re-centering on resize
+    hitbox = {
+        position.x + (hitbox_Xoffset * scale),
+        position.y + (hitbox_Yoffset * scale),
+        boxWidth,
+        boxHeight
+    };
 }
 
 void entity::update_status()
 {
+    Vector2 velocity = physics_engine.getvelocity();
+
     if (!isOnGround)
     {
         // Going upward
@@ -148,22 +117,9 @@ void entity::update_status()
 }
 
 void entity::update(float dt){
+    physics_engine.update(position, dt);
     
-    acceleration = {0,0};
-    acceleration.y += gravity;
-    
-    if(velocity.y < 0){
-        velocity.y += jumpacceleration*dt;
-        velocity.x += acceleration.x*dt;
-    }
-    else{
-        velocity += acceleration*dt;
-    }
-    position += velocity*dt;
-    
-    if(velocity.x != 0 && !IsKeyDown(KEY_RIGHT) && !IsKeyDown(KEY_LEFT) && !IsKeyDown(KEY_D) && !IsKeyDown(KEY_A)){
-        deaccelerate_X();
-    }
+    Vector2 velocity = physics_engine.getvelocity();
     
     // collision detection (temp)
     if (hitbox.y + hitbox.height >= 640) {

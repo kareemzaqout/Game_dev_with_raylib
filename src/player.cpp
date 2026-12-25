@@ -1,7 +1,7 @@
 #include "player.h"
 
-player::player(Vector2 pos, Vector2 vel, Vector2 acc, float mass_, float scale)
-        : entity(pos, vel, acc, mass_, scale) {
+player::player(Vector2 pos, float mass_, float scale)
+        : entity(pos, mass_, scale) {
 
             // =========================
             // RIGHT-FACING ANIMATIONS
@@ -160,7 +160,6 @@ player::player(Vector2 pos, Vector2 vel, Vector2 acc, float mass_, float scale)
             hitbox_widthoffset = -17;
             hitbox_heightoffset = -15;
 };
-
 
 void player::load(){
     sprite = LoadTexture("src/assets/Alan_animations_sheet.png");
