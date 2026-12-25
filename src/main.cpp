@@ -29,10 +29,10 @@ int main()
             mainP.jump();
         }
         if(IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D)){
-            mainP.walk_right();
+            mainP.walk_right(dt);
         }
         if(IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A)){
-            mainP.walk_left();
+            mainP.walk_left(dt);
         }
         
         mainP.update(dt);

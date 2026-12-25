@@ -43,26 +43,26 @@ void entity::draw(){
 );
 }
 
-void entity::walk_right(){
-    velocity.x += walking_acceleration;
+void entity::walk_right(float dt){
+    velocity.x += walking_acceleration * dt;
     if(velocity.x >= max_X_velocity) {velocity.x = max_X_velocity;}
     facingRight = true;
 }
 
-void entity::walk_left(){
-    velocity.x -= walking_acceleration;
+void entity::walk_left(float dt){
+    velocity.x -= walking_acceleration * dt;
     if(velocity.x <= max_X_velocity*-1) {velocity.x = max_X_velocity*-1;}
     facingRight = false;
 }
 
-void entity::deaccelerate_X(){
+void entity::deaccelerate_X(float dt){
     if(velocity.x > 0){
-        velocity.x += walking_deacceleration;
+        velocity.x -= walking_deacceleration*dt;
 
         if(velocity.x <= 0) velocity.x = 0;
     }
     else if(velocity.x < 0){
-        velocity.x += walking_deacceleration*-1;
+        velocity.x += walking_deacceleration*dt;
 
         if(velocity.x >= 0) velocity.x = 0;
     }
@@ -162,7 +162,7 @@ void entity::update(float dt){
     position += velocity*dt;
     
     if(velocity.x != 0 && !IsKeyDown(KEY_RIGHT) && !IsKeyDown(KEY_LEFT) && !IsKeyDown(KEY_D) && !IsKeyDown(KEY_A)){
-        deaccelerate_X();
+        deaccelerate_X(dt);
     }
     
     // collision detection (temp)

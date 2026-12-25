@@ -4,6 +4,7 @@
 #include<vector>
 #include<map>
 #include "animator.h"
+#include  <iostream>
 
 //an entity can move, jump, and attack, these functions vary depending on the entity
 
@@ -31,8 +32,8 @@ class entity{
         float gravity = 2000;
         float jumpacceleration = 1100;
         float max_X_velocity = 200;
-        float walking_acceleration = 10;
-        float walking_deacceleration = -100;
+        float walking_acceleration = 1000;
+        float walking_deacceleration = 230;
         
         Rectangle hitbox;
         float hitbox_Xoffset = 0;
@@ -73,9 +74,9 @@ class entity{
 
         void resetAcceleration();
 
-        virtual void walk_right();
+        virtual void walk_right(float dt);
 
-        virtual void walk_left();
+        virtual void walk_left(float dt);
 
-        virtual void deaccelerate_X();
+        virtual void deaccelerate_X(float dt);
 };
