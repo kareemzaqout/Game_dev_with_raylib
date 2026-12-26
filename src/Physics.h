@@ -16,12 +16,16 @@ class physics{
 
     public:
     physics(float mass, float jumpacceleration);
+
     void applyForce(float force, Vector2 direction);
     void applyForce(const Vector2& force);
     void resetAcceleration();
+
     void moveHorizontal(float dt, Vector2 walking_acceleration, Vector2 Maxvelocity);
     void deaccelerate_X(float dt, float walking_deacceleration); 
+
     void update(float dt, Vector2 &position, float walking_deacceleration);
+    
     Vector2 getVelocity() { return velocity; }
     void setVelocity(const Vector2& newVelocity) { velocity = newVelocity; }
     void setGravity(float newGravity) { gravity = newGravity; }

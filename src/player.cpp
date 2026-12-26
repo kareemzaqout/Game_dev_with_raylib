@@ -3,162 +3,158 @@
 player::player(Vector2 pos, float mass_, float scale)
         : entity(pos, mass_, scale) {
 
-            // =========================
-            // RIGHT-FACING ANIMATIONS
-            // =========================
+    // =========================
+    // RIGHT-FACING ANIMATIONS
+    // =========================
 
-            // set up idle animation
-            std::vector<AnimationFrame> idleFrames;
+    // set up idle animation
+    std::vector<AnimationFrame> idleFrames;
 
-            AnimationFrame idleframe1{{0, 0, 31, 37}, 0.3};
-            AnimationFrame idleframe2{{31, 0, 31, 37}, 0.3};
-            AnimationFrame idleframe3{{62, 0, 31, 37}, 0.3};
+    AnimationFrame idleframe1{{0, 0, 16, 28}, 0.3};
+    AnimationFrame idleframe2{{16, 0, 16, 28}, 0.3};
+    AnimationFrame idleframe3{{32, 0, 16, 28}, 0.3};
 
-            idleFrames.push_back(idleframe1);
-            idleFrames.push_back(idleframe2);
-            idleFrames.push_back(idleframe3);
+    idleFrames.push_back(idleframe1);
+    idleFrames.push_back(idleframe2);
+    idleFrames.push_back(idleframe3);
 
-            Animation idleAnimation{"idle", idleFrames};
-            animations.push_back(idleAnimation);
-
-
-            // set up jumping animation
-            std::vector<AnimationFrame> jumpFrames;
-
-            AnimationFrame jumpframe1{{93, 0, 31, 37}, 0.3};
-            AnimationFrame jumpframe2{{124, 0, 31, 37}, 0.3};
-            AnimationFrame jumpframe3{{155, 0, 31, 37}, 0.3};
-
-            jumpFrames.push_back(jumpframe1);
-            jumpFrames.push_back(jumpframe2);
-            jumpFrames.push_back(jumpframe3);
-
-            Animation jumpAnimation{"jump", jumpFrames};
-            animations.push_back(jumpAnimation);
+    Animation idleAnimation{"idle", idleFrames};
+    animations.push_back(idleAnimation);
 
 
-            // set up falling animation
-            std::vector<AnimationFrame> fallFrames;
+    // set up jumping animation
+    std::vector<AnimationFrame> jumpFrames;
 
-            AnimationFrame fallframe1{{248, 0, 31, 37}, 0.3};
-            AnimationFrame fallframe2{{279, 0, 31, 37}, 0.3};
-            AnimationFrame fallframe3{{310, 0, 31, 37}, 0.3};
+    AnimationFrame jumpframe1{{48, 0, 16, 28}, 0.3};
+    AnimationFrame jumpframe2{{64, 0, 16, 28}, 0.3};
+    AnimationFrame jumpframe3{{80, 0, 16, 28}, 0.3};
+    AnimationFrame jumpframe4{{96, 0, 16, 28}, 0.3};
+    AnimationFrame jumpframe5{{112, 0, 16, 28}, 0.3};
+    AnimationFrame jumpframe6{{128, 0, 16, 28}, 0.3};
+    AnimationFrame jumpframe7{{144, 0, 16, 28}, 0.3};
+    AnimationFrame jumpframe8{{160, 0, 16, 28}, 0.3};
+    AnimationFrame jumpframe9{{176, 0, 16, 28}, 0.3};
 
-            fallFrames.push_back(fallframe1);
-            fallFrames.push_back(fallframe2);
-            fallFrames.push_back(fallframe3);
+    jumpFrames.push_back(jumpframe1);
+    jumpFrames.push_back(jumpframe2);
+    jumpFrames.push_back(jumpframe3);
+    jumpFrames.push_back(jumpframe4);
+    jumpFrames.push_back(jumpframe5);
+    jumpFrames.push_back(jumpframe6);
+    jumpFrames.push_back(jumpframe7);
+    jumpFrames.push_back(jumpframe8);
+    jumpFrames.push_back(jumpframe9);
 
-            Animation fallAnimation{"fall", fallFrames};
-            animations.push_back(fallAnimation);
-
-
-            // set up walking animation
-            std::vector<AnimationFrame> walkingFrames;
-
-            AnimationFrame walkingframe1{{372, 0, 31, 37}, 0.1};
-            AnimationFrame walkingframe2{{403, 0, 31, 37}, 0.1};
-            AnimationFrame walkingframe3{{434, 0, 31, 37}, 0.1};
-            AnimationFrame walkingframe4{{465, 0, 31, 37}, 0.1};
-            AnimationFrame walkingframe5{{496, 0, 31, 37}, 0.1};
-            AnimationFrame walkingframe6{{527, 0, 31, 37}, 0.1};
-            AnimationFrame walkingframe7{{558, 0, 31, 37}, 0.1};
-            AnimationFrame walkingframe8{{589, 0, 31, 37}, 0.1};
-
-            walkingFrames.push_back(walkingframe1);
-            walkingFrames.push_back(walkingframe2);
-            walkingFrames.push_back(walkingframe3);
-            walkingFrames.push_back(walkingframe4);
-            walkingFrames.push_back(walkingframe5);
-            walkingFrames.push_back(walkingframe6);
-            walkingFrames.push_back(walkingframe7);
-            walkingFrames.push_back(walkingframe8);
-
-            Animation walkingAnimation{"walking", walkingFrames};
-            animations.push_back(walkingAnimation);
-
-            // =========================
-            // LEFT-FACING ANIMATIONS
-            // =========================
-
-            // set up left idle animation
-            std::vector<AnimationFrame> leftIdleFrames;
-
-            AnimationFrame leftIdleframe1{{589, 36, 31, 37}, 0.3};
-            AnimationFrame leftIdleframe2{{558, 36, 31, 37}, 0.3};
-            AnimationFrame leftIdleframe3{{527, 36, 31, 37}, 0.3};
-
-            leftIdleFrames.push_back(leftIdleframe1);
-            leftIdleFrames.push_back(leftIdleframe2);
-            leftIdleFrames.push_back(leftIdleframe3);
-
-            Animation leftIdleAnimation{"leftIdle", leftIdleFrames};
-            animations.push_back(leftIdleAnimation);
+    Animation jumpAnimation{"jump", jumpFrames};
+    animations.push_back(jumpAnimation);
 
 
-            // set up left jumping animation
-            std::vector<AnimationFrame> leftJumpFrames;
+    // set up walking animation
+    std::vector<AnimationFrame> walkingFrames;
 
-            AnimationFrame leftJumpframe1{{496, 36, 31, 37}, 0.3};
-            AnimationFrame leftJumpframe2{{465, 36, 31, 37}, 0.3};
-            AnimationFrame leftJumpframe3{{434, 36, 31, 37}, 0.3};
+    AnimationFrame walkingframe1{{192, 0, 16, 28}, 0.1};
+    AnimationFrame walkingframe2{{208, 0, 16, 28}, 0.1};
+    AnimationFrame walkingframe3{{224, 0, 16, 28}, 0.1};
+    AnimationFrame walkingframe4{{240, 0, 16, 28}, 0.1};
+    AnimationFrame walkingframe5{{256, 0, 16, 28}, 0.1};
+    AnimationFrame walkingframe6{{272, 0, 16, 28}, 0.1};
+    AnimationFrame walkingframe7{{288, 0, 16, 28}, 0.1};
+    AnimationFrame walkingframe8{{304, 0, 16, 28}, 0.1};
 
-            leftJumpFrames.push_back(leftJumpframe1);
-            leftJumpFrames.push_back(leftJumpframe2);
-            leftJumpFrames.push_back(leftJumpframe3);
+    walkingFrames.push_back(walkingframe1);
+    walkingFrames.push_back(walkingframe2);
+    walkingFrames.push_back(walkingframe3);
+    walkingFrames.push_back(walkingframe4);
+    walkingFrames.push_back(walkingframe5);
+    walkingFrames.push_back(walkingframe6);
+    walkingFrames.push_back(walkingframe7);
+    walkingFrames.push_back(walkingframe8);
 
-            Animation leftJumpAnimation{"leftJump", leftJumpFrames};
-            animations.push_back(leftJumpAnimation);
-
-
-            // set up left falling animation
-            std::vector<AnimationFrame> leftFallFrames;
-
-            AnimationFrame leftFallframe1{{341, 36, 31, 37}, 0.3};
-            AnimationFrame leftFallframe2{{310, 36, 31, 37}, 0.3};
-            AnimationFrame leftFallframe3{{279, 36, 31, 37}, 0.3};
-
-            leftFallFrames.push_back(leftFallframe1);
-            leftFallFrames.push_back(leftFallframe2);
-            leftFallFrames.push_back(leftFallframe3);
-
-            Animation leftFallAnimation{"leftFall", leftFallFrames};
-            animations.push_back(leftFallAnimation);
+    Animation walkingAnimation{"walking", walkingFrames};
+    animations.push_back(walkingAnimation);
 
 
-            // set up left walking animation
-            std::vector<AnimationFrame> leftWalkingFrames;
+    // =========================
+    // LEFT-FACING ANIMATIONS
+    // =========================
 
-            AnimationFrame leftWalkingframe1{{248, 36, 31, 37}, 0.1};
-            AnimationFrame leftWalkingframe2{{217, 36, 31, 37}, 0.1};
-            AnimationFrame leftWalkingframe3{{186, 36, 31, 37}, 0.1};
-            AnimationFrame leftWalkingframe4{{155, 36, 31, 37}, 0.1};
-            AnimationFrame leftWalkingframe5{{124, 36, 31, 37}, 0.1};
-            AnimationFrame leftWalkingframe6{{93, 36, 31, 37}, 0.1};
-            AnimationFrame leftWalkingframe7{{62, 36, 31, 37}, 0.1};
-            AnimationFrame leftWalkingframe8{{31, 36, 31, 37}, 0.1};
+    // set up left idle animation
+    std::vector<AnimationFrame> leftIdleFrames;
 
-            leftWalkingFrames.push_back(leftWalkingframe1);
-            leftWalkingFrames.push_back(leftWalkingframe2);
-            leftWalkingFrames.push_back(leftWalkingframe3);
-            leftWalkingFrames.push_back(leftWalkingframe4);
-            leftWalkingFrames.push_back(leftWalkingframe5);
-            leftWalkingFrames.push_back(leftWalkingframe6);
-            leftWalkingFrames.push_back(leftWalkingframe7);
-            leftWalkingFrames.push_back(leftWalkingframe8);
+    AnimationFrame leftIdleframe1{{0, 0, -16, 28}, 0.3};
+    AnimationFrame leftIdleframe2{{16, 0, -16, 28}, 0.3};
+    AnimationFrame leftIdleframe3{{32, 0, -16, 28}, 0.3};
 
-            Animation leftWalkingAnimation{"leftWalking", leftWalkingFrames};
-            animations.push_back(leftWalkingAnimation);
-        
-            //set up animattor
-            player_animator = new animator(animations);
-            player_animator->play("idle");
-            currentFrame = player_animator->getCurrentFrame();
+    leftIdleFrames.push_back(leftIdleframe1);
+    leftIdleFrames.push_back(leftIdleframe2);
+    leftIdleFrames.push_back(leftIdleframe3);
 
-            //hitbox off-sets
-            hitbox_Xoffset = 7;
-            hitbox_Yoffset = 10;
-            hitbox_widthoffset = -17;
-            hitbox_heightoffset = -15;
+    Animation leftIdleAnimation{"leftIdle", leftIdleFrames};
+    animations.push_back(leftIdleAnimation);
+
+
+    // set up left jumping animation
+    std::vector<AnimationFrame> leftJumpFrames;
+
+    AnimationFrame leftJumpframe1{{192, 0, -16, 28}, 0.3};
+    AnimationFrame leftJumpframe2{{176, 0, -16, 28}, 0.3};
+    AnimationFrame leftJumpframe3{{160, 0, -16, 28}, 0.3};
+    AnimationFrame leftJumpframe4{{144, 0, -16, 28}, 0.3};
+    AnimationFrame leftJumpframe5{{128, 0, -16, 28}, 0.3};
+    AnimationFrame leftJumpframe6{{112, 0, -16, 28}, 0.3};
+    AnimationFrame leftJumpframe7{{96, 0, -16, 28}, 0.3};
+    AnimationFrame leftJumpframe8{{80, 0, -16, 28}, 0.3};
+    AnimationFrame leftJumpframe9{{64, 0, -16, 28}, 0.3};
+
+    leftJumpFrames.push_back(leftJumpframe1);
+    leftJumpFrames.push_back(leftJumpframe2);
+    leftJumpFrames.push_back(leftJumpframe3);
+    leftJumpFrames.push_back(leftJumpframe4);
+    leftJumpFrames.push_back(leftJumpframe5);
+    leftJumpFrames.push_back(leftJumpframe6);
+    leftJumpFrames.push_back(leftJumpframe7);
+    leftJumpFrames.push_back(leftJumpframe8);
+    leftJumpFrames.push_back(leftJumpframe9);
+
+    Animation leftJumpAnimation{"leftJump", leftJumpFrames};
+    animations.push_back(leftJumpAnimation);
+
+
+    // set up left walking animation
+    std::vector<AnimationFrame> leftWalkingFrames;
+
+    AnimationFrame leftWalkingframe1{{320, 0, -16, 28}, 0.1};
+    AnimationFrame leftWalkingframe2{{304, 0, -16, 28}, 0.1};
+    AnimationFrame leftWalkingframe3{{288, 0, -16, 28}, 0.1};
+    AnimationFrame leftWalkingframe4{{272, 0, -16, 28}, 0.1};
+    AnimationFrame leftWalkingframe5{{256, 0, -16, 28}, 0.1};
+    AnimationFrame leftWalkingframe6{{240, 0, -16, 28}, 0.1};
+    AnimationFrame leftWalkingframe7{{224, 0, -16, 28}, 0.1};
+    AnimationFrame leftWalkingframe8{{208, 0, -16, 28}, 0.1};
+
+    leftWalkingFrames.push_back(leftWalkingframe1);
+    leftWalkingFrames.push_back(leftWalkingframe2);
+    leftWalkingFrames.push_back(leftWalkingframe3);
+    leftWalkingFrames.push_back(leftWalkingframe4);
+    leftWalkingFrames.push_back(leftWalkingframe5);
+    leftWalkingFrames.push_back(leftWalkingframe6);
+    leftWalkingFrames.push_back(leftWalkingframe7);
+    leftWalkingFrames.push_back(leftWalkingframe8);
+
+    Animation leftWalkingAnimation{"leftWalking", leftWalkingFrames};
+    animations.push_back(leftWalkingAnimation);
+
+
+    // set up animator
+    player_animator = new animator(animations);
+    player_animator->play("idle");
+    currentFrame = player_animator->getCurrentFrame();
+
+    //hitbox off-sets
+    hitbox_Xoffset = 3;
+    hitbox_Yoffset = 7;
+    hitbox_widthoffset = -7;
+    hitbox_heightoffset = -7;
 };
 
 
@@ -174,7 +170,7 @@ void player::draw(){
         0.0f,
         WHITE);
 
-    drawHitbox();
+    //drawHitbox();
 }
 
 void player::update_frame(float dt){

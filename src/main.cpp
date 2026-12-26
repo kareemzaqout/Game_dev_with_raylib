@@ -10,7 +10,7 @@ int main()
     InitWindow(screenWidth, screenHeight, "Alan");
     SetTargetFPS(120);
  
-    player mainP({300, 500}, 1, 3);
+    player mainP({300, 500}, 1, 3.1);
     mainP.load();
 
     limb l({80, 80}, 10);

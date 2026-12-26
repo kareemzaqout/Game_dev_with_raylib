@@ -11,16 +11,16 @@ physics_engine(mass_, jumpacceleration) {
 }
 
 void entity::load_hitbox() {
-    float spriteWidth = currentFrame.width * scale;
-    float spriteHeight = currentFrame.height * scale;
+    float spriteWidth = std::abs(currentFrame.width) * scale;
+    float spriteHeight = std::abs(currentFrame.height) * scale;
 
-    // 1. Apply width/height offsets (stretches right and down from the fixed top-left anchor)
     float boxWidth = spriteWidth + (hitbox_widthoffset * scale);
     float boxHeight = spriteHeight + (hitbox_heightoffset * scale);
 
-    // 2. Anchor at top-left (position + X/Y offsets), without re-centering on resize
+    float xOffset = hitbox_Xoffset * scale;
+
     hitbox = {
-        position.x + (hitbox_Xoffset * scale),
+        position.x + xOffset,
         position.y + (hitbox_Yoffset * scale),
         boxWidth,
         boxHeight
